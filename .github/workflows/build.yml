@@ -49,4 +49,4 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: libmodmenu
-        path: Android-Mod-Menu-5.0/app/build/intermediates/ndkBuild/release/obj/local/*/libmodmenu.so
+        path: Android-Mod-Menu-5.0/app/build/**/*.so
