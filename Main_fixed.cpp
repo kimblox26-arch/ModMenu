@@ -1,9 +1,14 @@
-#include <jni.h>
+#include <list>
+#include <vector>
+#include <cstring>
+#include <pthread.h>
+#include <thread>
 #include <string>
+#include <jni.h>
 #include <unistd.h>
-#include <android/log.h>
+#include <fstream>
+#include <iostream>
 #include <dlfcn.h>
-
 #include "Includes/Logger.h"
 #include "Includes/obfuscate.h"
 #include "Includes/Utils.hpp"
@@ -54,7 +59,6 @@ jobjectArray GetFeatureList(JNIEnv *env, jobject context) {
 void Changes(JNIEnv *env, jclass clazz, jobject obj, jint featNum, jstring featName, jint value, jlong Lvalue, jboolean boolean, jstring text) {
     switch (featNum) {
         case 1: case 2: case 3: case 4:
-            break;
         case 6: case 7: case 8: case 9: case 10:
         case 12: case 13:
         case 16: case 17: case 18:
@@ -63,14 +67,16 @@ void Changes(JNIEnv *env, jclass clazz, jobject obj, jint featNum, jstring featN
     }
 }
 
-void hack_thread() {
+void *hack_thread(void *) {
     while (!isLibraryLoaded(targetLibName)) {
         sleep(1);
     }
     LOGI(OBFUSCATE("Mod Menu Loaded Successfully!"));
+    return NULL;
 }
 
 __attribute__((constructor))
 void lib_main() {
-    std::thread(hack_thread).detach();
+    pthread_t ptid;
+    pthread_create(&ptid, NULL, hack_thread, NULL);
 }
