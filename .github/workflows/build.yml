@@ -15,6 +15,9 @@ jobs:
     - name: Unzip Project
       run: unzip -q Android-Mod-Menu-5.0.zip
 
+    - name: Overwrite Main.cpp
+      run: cp Main_fixed.cpp Android-Mod-Menu-5.0/app/src/main/jni/Main.cpp
+
     - name: Download Gradle Wrapper
       working-directory: ./Android-Mod-Menu-5.0
       run: |
